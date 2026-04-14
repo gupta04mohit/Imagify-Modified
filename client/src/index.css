@@ -1,0 +1,42 @@
+/* 🎨 Import Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inder&family=Inter:opsz,wght@14..32,500&family=Outfit:wght@100..900&display=swap");
+
+/* 🧩 Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌐 Global Font */
+* {
+  font-family: "Outfit", sans-serif;
+}
+
+/* 🩶 Placeholder Text */
+.placeholder-color {
+  color: #d3d3d3;
+  font-weight: 300;
+}
+
+/* 🌈 Background + Base Theme (optional) */
+body {
+  @apply bg-gradient-to-b from-white via-pink-50 to-teal-50 text-gray-800;
+}
+
+/* 🪄 Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 🧼 Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f472b6; /* Tailwind pink-400 */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899; /* Tailwind pink-500 */
+}
