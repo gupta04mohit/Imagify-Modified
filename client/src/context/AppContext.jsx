@@ -112,6 +112,8 @@ const AppContextProvider = (props) => {
     token,
     setToken,
     credit,
+    setCredit,
+    loadCreditsData,
     logout,
     generateImage,
     loading,

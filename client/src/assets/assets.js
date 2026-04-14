@@ -107,19 +107,19 @@ export const testimonialsData = [
 export const plans = [
   {
     id: "Basic",
-    price: 10,
-    credits: 15,
+    price: 100,
+    credits: 25,
     desc: "Best for personal use.",
   },
   {
     id: "Advanced",
-    price: 30,
-    credits: 70,
+    price: 200,
+    credits: 60,
     desc: "Best for business use.",
   },
   {
-    id: "Premier",
-    price: 50,
+    id: "Premium",
+    price: 500,
     credits: 150,
     desc: "Best for enterprise use.",
   },

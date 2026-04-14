@@ -14,32 +14,50 @@ import OtpVerify from "./pages/OtpVerify";
 
 const Home = lazy(() => import("./pages/Home"));
 const Result = lazy(() => import("./pages/Result"));
+const Explore = lazy(() => import("./pages/Explore"));
+const Gallery = lazy(() => import("./pages/Gallery"));
 const BuyCredit = lazy(() => import("./pages/BuyCredit"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
-const login = lazy(() => import("./pages/Login"));
 
 const App = () => {
   const { showLogin } = useContext(AppContext);
 
   return (
-    <div className="flex flex-col min-h-screen px-4 sm:px-10 md:px-14 lg:px-28 bg-gradient-to-b from-teal-50 to-pink-50">
-      <ToastContainer position="top-right" autoClose={3000} />
+    <div className="relative flex flex-col min-h-screen">
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        theme="dark"
+        toastStyle={{
+          background: "rgba(30, 41, 59, 0.95)",
+          backdropFilter: "blur(12px)",
+          border: "1px solid rgba(255,255,255,0.08)",
+          color: "#f1f5f9",
+        }}
+      />
       <Navbar />
       {showLogin && <Login />}
 
-      <main className="flex-grow">
+      <main className="relative z-10 flex-grow px-4 sm:px-8 md:px-12 lg:px-20 xl:px-28">
         <Suspense
           fallback={
-            <div className="flex items-center justify-center h-[70vh] text-gray-500">
-              Loading...
+            <div className="flex flex-col items-center justify-center h-[70vh] gap-4">
+              <div className="w-12 h-12 border-2 rounded-full border-accent-violet/30 border-t-accent-violet animate-spin" />
+              <p className="text-sm text-dark-300 animate-pulse">Loading...</p>
             </div>
           }
         >
           <Routes>
-            {/* <Route path="/signup" element={<Signup />} />
-            <Route path="/verify" element={<OtpVerify />} />
-            <Route path="/login" element={<Login />} /> */}
             <Route path="/" element={<Home />} />
+            <Route path="/explore" element={<Explore />} />
+            <Route
+              path="/gallery"
+              element={
+                <ProtectedRoute>
+                  <Gallery />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/result"
               element={
@@ -56,24 +74,24 @@ const App = () => {
                 </ProtectedRoute>
               }
             />
-            {/* <Route path="/forgot-password" element={<ForgotPassword />} /> */}
 
             <Route
               path="*"
               element={
-                <div className="flex flex-col items-center justify-center h-[60vh] text-gray-600">
-                  <h1 className="text-4xl font-bold">404</h1>
-                  <p className="mt-2 text-sm">Page Not Found</p>
+                <div className="flex flex-col items-center justify-center h-[60vh] gap-3">
+                  <h1 className="font-bold text-7xl gradient-text">404</h1>
+                  <p className="text-sm text-dark-300">Page Not Found</p>
+                  <a href="/" className="px-6 py-2 mt-4 text-sm transition-all rounded-full glass hover:bg-white/10">
+                    Go Home
+                  </a>
                 </div>
               }
             />
           </Routes>
-
         </Suspense>
       </main>
 
       <Footer />
-
     </div>
   );
 };
