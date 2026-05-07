@@ -19,8 +19,8 @@ const Navbar = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Explore", path: "/explore" },
-    { name: "Pricing", path: "/buy" },
-    { name: "Create", path: "/result" }
+    { name: "Create", path: "/result" },
+    { name: "Pricing", path: "/buy" }
   ];
 
   return (

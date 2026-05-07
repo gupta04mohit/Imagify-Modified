@@ -49,19 +49,14 @@ const Footer = () => {
               <img src={assets.instagram_icon} alt="Instagram" className="w-4 h-4 brightness-0 invert opacity-50 group-hover:opacity-100 transition-opacity" />
             </a>
             <a 
-              href="https://x.com/MohitGupta_04" 
+              href="https://x.com/" 
               target="_blank" 
               rel="noreferrer"
               className="group flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 border border-white/5 hover:border-accent-blue/50 hover:bg-accent-blue/5 transition-all duration-300"
             >
               <img src={assets.twitter_icon} alt="Twitter" className="w-4 h-4 brightness-0 invert opacity-50 group-hover:opacity-100 transition-opacity" />
             </a>
-            <a 
-              href="#" 
-              className="group flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 border border-white/5 hover:border-accent-violet/50 hover:bg-accent-violet/5 transition-all duration-300"
-            >
-              <img src={assets.facebook_icon} alt="Facebook" className="w-4 h-4 brightness-0 invert opacity-50 group-hover:opacity-100 transition-opacity" />
-            </a>
+           
           </div>
 
         </div>
